@@ -1,9 +1,10 @@
 /**
  * MEET ROTATIVO - JavaScript
- * Reuniones desde Google Sheets - Versión mejorada
+ * Reuniones desde Google Sheets - Versión mejorada con sincronización
  */
 
 // ======================== CONFIGURACIÓN ========================
+// 🟢 NUEVO ID DE HOJA DE CÁLCULO
 const SPREADSHEET_ID = '10pLwGv1gGHk-IQQGHrB1JxC6EC2mnQVLggAvQ9KkdtQ';
 const CSV_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=0`;
 
@@ -58,8 +59,10 @@ function esFechaHoy(fechaStr) {
 }
 
 function actualizarTarjetas() {
+    console.log('🔄 Actualizando tarjetas...');
     for (let key of ['meet1', 'meet2', 'meet3']) {
         const fechas = fechasProgramadas[key];
+        console.log(`📊 ${key}:`, fechas);
         const fechaReunion = obtenerFechaReunion(fechas);
         const esHoy = esFechaHoy(fechaReunion);
         const diffDias = calcularDiferenciaDias(fechaReunion);
@@ -95,19 +98,37 @@ async function syncFromGoogleSheets() {
     const lastUpdateSpan = document.getElementById('lastUpdate');
     
     syncStatus.className = 'sync-status loading';
-    syncText.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sincronizando...';
+    syncText.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sincronizando con Google Sheets...';
     
     try {
+        console.log('📥 Cargando datos desde:', CSV_URL);
         const response = await fetch(CSV_URL);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+        }
         
         const csvText = await response.text();
+        console.log('📄 CSV recibido, longitud:', csvText.length);
+        
+        if (csvText.length < 10) {
+            throw new Error('El archivo CSV está vacío o tiene un formato incorrecto');
+        }
+        
         const rows = csvText.split('\n').filter(row => row.trim().length > 0);
+        console.log('📊 Filas encontradas:', rows.length);
         
         const nuevasFechas = { meet1: [], meet2: [], meet3: [] };
+        let datosProcesados = 0;
         
-        for (let i = 1; i < rows.length; i++) {
+        for (let i = 0; i < rows.length; i++) {
             let line = rows[i];
+            // Saltar encabezados si es la primera fila
+            if (i === 0 && (line.toLowerCase().includes('reunion_id') || line.toLowerCase().includes('fecha'))) {
+                console.log('📋 Saltando cabecera:', line);
+                continue;
+            }
+            
             let columns = [];
             let inQuotes = false;
             let current = '';
@@ -128,19 +149,22 @@ async function syncFromGoogleSheets() {
                 let reunionId = columns[0].replace(/^"|"$/g, '').trim();
                 let fecha = columns[1].replace(/^"|"$/g, '').trim();
                 
+                console.log(`🔍 Procesando: ${reunionId} - ${fecha}`);
+                
                 if (nuevasFechas.hasOwnProperty(reunionId) && fecha.match(/^\d{4}-\d{2}-\d{2}$/)) {
                     nuevasFechas[reunionId].push(fecha);
+                    datosProcesados++;
                 }
             }
         }
         
-        for (let key of ['meet1', 'meet2', 'meet3']) {
-            nuevasFechas[key].sort();
-        }
+        console.log('✅ Datos procesados:', datosProcesados);
+        console.log('📊 Fechas por reunión:', nuevasFechas);
         
         let hayDatos = false;
         for (let key of ['meet1', 'meet2', 'meet3']) {
             if (nuevasFechas[key].length > 0) hayDatos = true;
+            nuevasFechas[key].sort();
         }
         
         if (hayDatos) {
@@ -148,22 +172,16 @@ async function syncFromGoogleSheets() {
             lastUpdateSpan.innerHTML = `📅 Actualizado: ${new Date().toLocaleTimeString()}`;
             syncStatus.className = 'sync-status synced';
             syncText.innerHTML = '<i class="fas fa-check-circle"></i> Sincronizado';
+            actualizarTarjetas();
+            return true;
         } else {
-            throw new Error('No se encontraron datos');
+            throw new Error('No se encontraron datos válidos en el CSV');
         }
         
-        actualizarTarjetas();
-        
-        const sheetLink = document.getElementById('sheetLink');
-        if (sheetLink) {
-            sheetLink.href = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;
-        }
-        
-        return true;
     } catch (error) {
-        console.error('Error:', error);
+        console.error('❌ Error de sincronización:', error);
         syncStatus.className = 'sync-status error';
-        syncText.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Usando datos de ejemplo';
+        syncText.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error de conexión';
         usarDatosEjemplo();
         actualizarTarjetas();
         return false;
@@ -171,6 +189,7 @@ async function syncFromGoogleSheets() {
 }
 
 function usarDatosEjemplo() {
+    console.log('📋 Usando datos de ejemplo');
     const hoy = new Date();
     const año = hoy.getFullYear();
     const mes = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -190,6 +209,7 @@ function usarDatosEjemplo() {
         meet2: [fechaHoy, fechaProxima, fechaTerceraStr],
         meet3: [fechaHoy, fechaProxima, fechaTerceraStr]
     };
+    actualizarTarjetas();
 }
 
 // ======================== PERFILES ========================
@@ -299,16 +319,19 @@ async function init() {
     if (refreshBtn) {
         refreshBtn.onclick = async () => {
             await syncFromGoogleSheets();
-            alert('Datos sincronizados');
+            alert('✅ Datos sincronizados correctamente');
         };
     }
     
+    // Primera sincronización
     await syncFromGoogleSheets();
     setProfile('user');
     
+    // Sincronización automática cada 5 minutos
     setInterval(async () => {
         await syncFromGoogleSheets();
     }, 300000);
 }
 
-init();
+// Iniciar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', init);

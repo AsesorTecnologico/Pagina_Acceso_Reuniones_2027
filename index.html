@@ -40,75 +40,14 @@
 
         <!-- Tarjetas de reuniones -->
         <div class="cards-container">
-            <!-- Tarjeta 1: REUNIÓN POR PLANA -->
-            <div class="meet-card gradient-card-1" data-id="meet1" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbyPz-eD9HynDpwAlLJiCj9vdbjdO_L5spmefKhc3EO5goq1ZJRgXeqySuU8aSza-Dex/exec" data-nombre="REUNIÓN POR PLANA">
-                <div class="card-header">
-                    <div class="card-icon"><i class="fas fa-users"></i></div>
-                    <span class="card-badge">📌 Principal</span>
-                </div>
-                <h2 class="card-title">Reunión por Plana</h2>
-                <p class="card-desc">Coordinación académica por niveles y áreas</p>
-                
-                <div class="reunion-date-box">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span class="reunion-label">Próxima reunión:</span>
-                    <span class="reunion-date-value" id="reunion-date-meet1">--/--/----</span>
-                </div>
-                
-                <div class="card-actions">
-                    <button class="btn-meet">
-                        <i class="fas fa-door-open"></i> Unirse a la reunión
-                    </button>
-                    <div class="link-preview">
-                        <i class="fas fa-link"></i> <span>Ver enlace</span>
-                    </div>
-                </div>
-                
-                <div class="video-link-container">
-                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
-                        <i class="fab fa-youtube"></i> Ver tutorial
-                    </a>
-                </div>
-            </div>
 
-            <!-- Tarjeta 2: REUNIÓN DE ÁREA Y PLANA -->
-            <div class="meet-card gradient-card-2" data-id="meet2" data-url="https://script.google.com/macros/s/AKfycbydR_00QGM0mAvrw1F1vEaEqKOO1UjWgE5BHlt6RKXBNKCgxJwBir_z3eFVjVQQy_NV/exec" data-nombre="REUNIÓN DE ÁREA Y PLANA">
-                <div class="card-header">
-                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <span class="card-badge">🎯 Colaborativa</span>
-                </div>
-                <h2 class="card-title">Reunión de Área y Plana</h2>
-                <p class="card-desc">Trabajo colaborativo entre áreas y niveles</p>
-                
-                <div class="reunion-date-box">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span class="reunion-label">Próxima reunión:</span>
-                    <span class="reunion-date-value" id="reunion-date-meet2">--/--/----</span>
-                </div>s
-                
-                <div class="card-actions">
-                    <button class="btn-meet">
-                        <i class="fas fa-door-open"></i> Unirse a la reunión
-                    </button>
-                    <div class="link-preview">
-                        <i class="fas fa-link"></i> <span>Ver enlace</span>
-                    </div>
-                </div>
-                
-                <div class="video-link-container">
-                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
-                        <i class="fab fa-youtube"></i> Ver tutorial
-                    </a>
-                </div>
-            </div>
-
-            <!-- Tarjeta 3: REUNIÓN GENERAL -->
-            <div class="meet-card gradient-card-3" data-id="meet3" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbyi-1KjsU86rkMz5Pu610lUpGpLD4Kr3qdlmmveXbuRjpq4VuwlWOsirOmzYRto18d7/exec" data-nombre="REUNIÓN GENERAL">
+              <!-- Tarjeta 3: REUNIÓN GENERAL -->
+            <div class="meet-card gradient-card-3" data-id="meet3" data-url="https://script.google.com/macros/s/AKfycbxML0VK8KyJq_yf0n4eDtOVdiRbfJUMxVCsNcEvLo8mJWOp__sQJKO7EIQ9QuCu2kGq/exec" data-nombre="REUNIÓN GENERAL">
                 <div class="card-header">
                     <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
                     <span class="card-badge">🌟 General</span>
                 </div>
-                <h2 class="card-title">Reunión General</h2>
+                <h2 class="card-title">SALA DE REUNIÓN GENERAL (ÁREAS Y PLANAS)</h2>
                 <p class="card-desc">Toda la comunidad educativa reunida</p>
                 
                 <div class="reunion-date-box">
@@ -117,6 +56,11 @@
                     <span class="reunion-date-value" id="reunion-date-meet3">--/--/----</span>
                 </div>
                 
+                <div id="info-message-meet3" class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="message-text-meet3">Cargando...</span>
+                </div>
+                
                 <div class="card-actions">
                     <button class="btn-meet">
                         <i class="fas fa-door-open"></i> Unirse a la reunión
@@ -132,6 +76,84 @@
                     </a>
                 </div>
             </div>
+
+
+
+            <!-- Tarjeta 1: REUNIÓN POR PLANA -->
+            <div class="meet-card gradient-card-1" data-id="meet1" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbzbpODeFgPrewtIr0QiYOWWdQIiu5d0j4cqAQbtNXVPdRczhlWFD-CBdrGeuPT8vjpt8w/exec" data-nombre="REUNIÓN POR PLANA">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <span class="card-badge">📌 Principal</span>
+                </div>
+                <h2 class="card-title">SALA DE REUNIÓN POR PLANAS</h2>
+                <p class="card-desc">Coordinación académica por niveles y áreas</p>
+                
+                <div class="reunion-date-box">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="reunion-label">Próxima reunión:</span>
+                    <span class="reunion-date-value" id="reunion-date-meet1">--/--/----</span>
+                </div>
+                
+                <div id="info-message-meet1" class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="message-text-meet1">Cargando...</span>
+                </div>
+                
+                <div class="card-actions">
+                    <button class="btn-meet">
+                        <i class="fas fa-door-open"></i> Unirse a la reunión
+                    </button>
+                    <div class="link-preview">
+                        <i class="fas fa-link"></i> <span>Ver enlace</span>
+                    </div>
+                </div>
+                
+                <div class="video-link-container">
+                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
+                        <i class="fab fa-youtube"></i> Ver tutorial
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- Tarjeta 2: REUNIÓN DE ÁREA Y PLANA -->
+            <div class="meet-card gradient-card-2" data-id="meet2" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbxwqgsdPmB-C8bLLERjHYixMkBKTFi7VurCrL-i0jOR2_bXq9X28HkgGg2NNFFwRGu09A/exec" data-nombre="REUNIÓN DE ÁREA Y PLANA">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <span class="card-badge">🎯 Colaborativa</span>
+                </div>
+                <h2 class="card-title">REUNIÓN DE ÁREAS Y PLANAS (COORDINADORES)</h2>
+                <p class="card-desc">Trabajo colaborativo entre áreas y niveles</p>
+                
+                <div class="reunion-date-box">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="reunion-label">Próxima reunión:</span>
+                    <span class="reunion-date-value" id="reunion-date-meet2">--/--/----</span>
+                </div>
+                
+                <div id="info-message-meet2" class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="message-text-meet2">Cargando...</span>
+                </div>
+                
+                <div class="card-actions">
+                    <button class="btn-meet">
+                        <i class="fas fa-door-open"></i> Unirse a la reunión
+                    </button>
+                    <div class="link-preview">
+                        <i class="fas fa-link"></i> <span>Ver enlace</span>
+                    </div>
+                </div>
+                
+                <div class="video-link-container">
+                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
+                        <i class="fab fa-youtube"></i> Ver tutorial
+                    </a>
+                </div>
+            </div>
+
+           
         </div>
 
         <!-- Panel de administración -->
@@ -150,12 +172,13 @@
                 </ul>
                 <div class="example-data">
                     <p><strong>Ejemplo de datos:</strong></p>
-                    <code>meet1, 2026-06-05</code>
                     <code>meet1, 2026-06-10</code>
+                    <code>meet1, 2026-06-24</code>
                     <code>meet2, 2026-06-12</code>
+                    <code>meet3, 2026-06-15</code>
                 </div>
                 <div class="admin-actions">
-                    <a href="#" id="sheetLink" class="sheet-link" target="_blank">
+                    <a href="https://docs.google.com/spreadsheets/d/10pLwGv1gGHk-IQQGHrB1JxC6EC2mnQVLggAvQ9KkdtQ/edit" id="sheetLink" class="sheet-link" target="_blank">
                         <i class="fab fa-google"></i> Abrir hoja de cálculo
                     </a>
                     <button id="refreshDataBtn" class="btn-sync">
