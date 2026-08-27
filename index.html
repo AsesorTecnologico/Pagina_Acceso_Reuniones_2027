@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Meet Rotativo | Reuniones desde Google Sheets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="animated-bg" id="particleCanvas"></div>
+
+    <div class="main-container">
+        <!-- Barra de perfil -->
+        <div class="profile-bar">
+            <div class="profile-info">
+                <div class="avatar-circle">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <span id="profile-name" class="profile-badge user">👤 Usuario</span>
+                <div class="sync-status loading" id="syncStatus">
+                    <i class="fas fa-sync-alt fa-spin"></i> <span id="syncText">Sincronizando...</span>
+                </div>
+                <span class="last-update" id="lastUpdate"></span>
+            </div>
+            <div class="profile-actions">
+                <button id="switchToAdminBtn" class="btn-glass">🔐 Admin</button>
+                <button id="switchToUserBtn" class="btn-glass" style="display:none;">👤 Usuario</button>
+            </div>
+        </div>
+
+        <!-- Título principal -->
+        <div class="hero-section">
+            <h1 class="hero-title">
+                <span class="hero-highlight">📋</span> Reuniones Programadas
+            </h1>
+            <p class="hero-subtitle">Gestiona tus reuniones desde Google Sheets de forma fácil y rápida</p>
+        </div>
+
+        <!-- Tarjetas de reuniones -->
+        <div class="cards-container">
+            <!-- Tarjeta 1: REUNIÓN POR PLANA -->
+            <div class="meet-card gradient-card-1" data-id="meet1" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbyPz-eD9HynDpwAlLJiCj9vdbjdO_L5spmefKhc3EO5goq1ZJRgXeqySuU8aSza-Dex/exec" data-nombre="REUNIÓN POR PLANA">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <span class="card-badge">📌 Principal</span>
+                </div>
+                <h2 class="card-title">Reunión por Plana</h2>
+                <p class="card-desc">Coordinación académica por niveles y áreas</p>
+                
+                <div class="reunion-date-box">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="reunion-label">Próxima reunión:</span>
+                    <span class="reunion-date-value" id="reunion-date-meet1">--/--/----</span>
+                </div>
+                
+                <div class="card-actions">
+                    <button class="btn-meet">
+                        <i class="fas fa-door-open"></i> Unirse a la reunión
+                    </button>
+                    <div class="link-preview">
+                        <i class="fas fa-link"></i> <span>Ver enlace</span>
+                    </div>
+                </div>
+                
+                <div class="video-link-container">
+                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
+                        <i class="fab fa-youtube"></i> Ver tutorial
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: REUNIÓN DE ÁREA Y PLANA -->
+            <div class="meet-card gradient-card-2" data-id="meet2" data-url="https://script.google.com/macros/s/AKfycbydR_00QGM0mAvrw1F1vEaEqKOO1UjWgE5BHlt6RKXBNKCgxJwBir_z3eFVjVQQy_NV/exec" data-nombre="REUNIÓN DE ÁREA Y PLANA">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <span class="card-badge">🎯 Colaborativa</span>
+                </div>
+                <h2 class="card-title">Reunión de Área y Plana</h2>
+                <p class="card-desc">Trabajo colaborativo entre áreas y niveles</p>
+                
+                <div class="reunion-date-box">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="reunion-label">Próxima reunión:</span>
+                    <span class="reunion-date-value" id="reunion-date-meet2">--/--/----</span>
+                </div>s
+                
+                <div class="card-actions">
+                    <button class="btn-meet">
+                        <i class="fas fa-door-open"></i> Unirse a la reunión
+                    </button>
+                    <div class="link-preview">
+                        <i class="fas fa-link"></i> <span>Ver enlace</span>
+                    </div>
+                </div>
+                
+                <div class="video-link-container">
+                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
+                        <i class="fab fa-youtube"></i> Ver tutorial
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: REUNIÓN GENERAL -->
+            <div class="meet-card gradient-card-3" data-id="meet3" data-url="https://script.google.com/a/macros/sacooliveros.edu.pe/s/AKfycbyi-1KjsU86rkMz5Pu610lUpGpLD4Kr3qdlmmveXbuRjpq4VuwlWOsirOmzYRto18d7/exec" data-nombre="REUNIÓN GENERAL">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
+                    <span class="card-badge">🌟 General</span>
+                </div>
+                <h2 class="card-title">Reunión General</h2>
+                <p class="card-desc">Toda la comunidad educativa reunida</p>
+                
+                <div class="reunion-date-box">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="reunion-label">Próxima reunión:</span>
+                    <span class="reunion-date-value" id="reunion-date-meet3">--/--/----</span>
+                </div>
+                
+                <div class="card-actions">
+                    <button class="btn-meet">
+                        <i class="fas fa-door-open"></i> Unirse a la reunión
+                    </button>
+                    <div class="link-preview">
+                        <i class="fas fa-link"></i> <span>Ver enlace</span>
+                    </div>
+                </div>
+                
+                <div class="video-link-container">
+                    <a href="https://youtu.be/382duvneppo" class="video-link" target="_blank">
+                        <i class="fab fa-youtube"></i> Ver tutorial
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de administración -->
+        <div id="adminPanel" class="admin-panel">
+            <div class="admin-header">
+                <i class="fas fa-crown"></i>
+                <h3>Panel de Administración</h3>
+            </div>
+            <p><i class="fas fa-info-circle"></i> Las fechas se leen desde Google Sheets.</p>
+            <div class="admin-instructions">
+                <h4><i class="fas fa-table"></i> Configuración de la hoja de cálculo</h4>
+                <p>La hoja debe tener las columnas:</p>
+                <ul>
+                    <li><strong>Columna A:</strong> reunion_id (meet1, meet2, meet3)</li>
+                    <li><strong>Columna B:</strong> fecha (formato AAAA-MM-DD)</li>
+                </ul>
+                <div class="example-data">
+                    <p><strong>Ejemplo de datos:</strong></p>
+                    <code>meet1, 2026-06-05</code>
+                    <code>meet1, 2026-06-10</code>
+                    <code>meet2, 2026-06-12</code>
+                </div>
+                <div class="admin-actions">
+                    <a href="#" id="sheetLink" class="sheet-link" target="_blank">
+                        <i class="fab fa-google"></i> Abrir hoja de cálculo
+                    </a>
+                    <button id="refreshDataBtn" class="btn-sync">
+                        <i class="fas fa-sync-alt"></i> Sincronizar ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            <i class="fas fa-cloud-upload-alt"></i> 2026 · Carlos Alfredo Fajardo Lukis
+        </div>
+    </div>
+
+    <!-- Modal de bienvenida -->
+    <div id="welcomeModal" class="welcome-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-hand-peace"></i>
+            </div>
+            <h3>¡Bienvenido!</h3>
+            <p id="modalMessage"></p>
+            <div class="modal-actions">
+                <button id="modalCancel" class="btn-modal-cancel">Cancelar</button>
+                <button id="modalConfirm" class="btn-modal-confirm">Ingresar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
